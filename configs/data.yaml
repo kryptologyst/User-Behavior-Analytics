@@ -1,0 +1,50 @@
+# Data processing configuration
+
+# Dataset generation
+synthetic_data:
+  n_users: 1000
+  n_sessions: 10000
+  n_features: 10
+  anomaly_ratio: 0.05
+  random_state: 42
+
+# Feature engineering
+features:
+  numerical:
+    - "login_duration"
+    - "files_accessed"
+    - "failed_logins"
+    - "bytes_transferred"
+    - "pages_viewed"
+  
+  categorical:
+    - "department"
+    - "location"
+    - "device_type"
+  
+  temporal:
+    - "hour_of_day"
+    - "day_of_week"
+    - "is_weekend"
+    - "is_after_hours"
+
+# Data splits
+splits:
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  time_based: true
+  entity_aware: true
+
+# Preprocessing
+preprocessing:
+  scaling: "standard"  # standard, minmax, robust
+  encoding: "onehot"   # onehot, label, target
+  handle_missing: "drop"  # drop, fill, impute
+
+# Privacy settings
+privacy:
+  hash_identifiers: true
+  anonymize_ips: true
+  remove_pii: true
+  synthetic_only: true

@@ -1,0 +1,37 @@
+# Default configuration for User Behavior Analytics
+defaults:
+  - models
+  - data
+  - _self_
+
+# System configuration
+system:
+  seed: 42
+  device: "auto"  # auto, cpu, cuda, mps
+  num_workers: 4
+  batch_size: 32
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/uba.log"
+
+# Model configuration
+model:
+  name: "ensemble"  # kmeans, isolation_forest, autoencoder, ensemble
+  save_path: "models/"
+  load_path: null
+
+# Evaluation configuration
+evaluation:
+  metrics: ["aucpr", "precision_at_k", "fpr_at_tpr", "alert_workload"]
+  k_values: [10, 50, 100]
+  tpr_thresholds: [0.8, 0.9, 0.95]
+
+# Demo configuration
+demo:
+  host: "localhost"
+  port: 8501
+  debug: false
+  theme: "light"
